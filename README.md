@@ -72,7 +72,7 @@ Measured on 40 hand-written food names that were not used for tuning (`research/
 cd research/eval && python evaluate_matching.py --names matching/test.csv --details
 ```
 
-## Design decisions worth talking about in interviews
+## Design decisions
 - **The LLM never produces nutrient numbers.** It only detects items and visual cues. Numbers come from retrieved table rows, so they can be audited and cited.
 - **Unmatched foods are flagged, not guessed.** Below `MIN_MATCH_SCORE`, an item is excluded from the totals and the user can pick a match.
 - **Uncertainty is part of the output.** Every estimate has a low–high range, and the range widens when there's no reference object.
@@ -89,4 +89,4 @@ cd research/eval && python evaluate_matching.py --names matching/test.csv --deta
 1. Collect the weighed dataset and ingest IFCT.
 2. Run the benchmark across 2–3 models, then calibrate the portion priors and uncertainty on a training split.
 3. Optional: fine-tune a segmentation model (SAM-style masks) on the IIIT thali data or your own masks to replace LLM area estimates, and compare.
-4. Deploy (Render or Fly for the API, Vercel for the frontend), add auth, and put the live link on your resume.
+4. Deploy (Render or Fly for the API, Vercel for the frontend) and add auth.
