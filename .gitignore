@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+*.db
+.chroma/
+# Secrets
+.env
+# Local working files, not part of the published project
+.claude/
+claude-setup/
+CLAUDE.md
+research/PROTOCOL.md
+# Node
+node_modules/
+dist/
+# Data you collect (keep consent-protected photos out of git)
+dataset/
+research/eval/preds/

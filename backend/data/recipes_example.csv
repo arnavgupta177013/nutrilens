@@ -1,0 +1,3 @@
+dish_id,dish_name,aliases,category,density_g_per_ml,cooked_total_g,ingredient_food_id,raw_g
+RX001,Jeera rice,cumin rice|jeera pulao,rice,0.78,510,IN001,500
+RX001,Jeera rice,cumin rice|jeera pulao,rice,0.78,510,IN049,10

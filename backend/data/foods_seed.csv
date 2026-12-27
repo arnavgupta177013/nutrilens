@@ -1,0 +1,51 @@
+food_id,name,aliases,category,kcal,protein_g,carbs_g,fat_g,fiber_g,unit_name,unit_grams,density_g_per_ml,source
+IN001,Steamed rice,white rice|chawal|plain rice|boiled rice|sadam,rice,130,2.7,28.2,0.3,0.4,,,0.80,seed-approx
+IN002,Roti,chapati|chapathi|phulka|fulka|wheat roti,flatbread,297,9.8,50.0,7.5,4.9,piece,40,,seed-approx
+IN003,Plain paratha,paratha|parantha|lachha paratha,flatbread,326,6.4,45.0,13.0,4.0,piece,80,,seed-approx
+IN004,Aloo paratha,potato paratha|stuffed paratha,flatbread,280,6.0,38.0,11.0,3.5,piece,120,,seed-approx
+IN005,Naan,butter naan|tandoori naan,flatbread,290,9.0,50.0,5.5,2.2,piece,90,,seed-approx
+IN006,Puri,poori|deep fried bread,fried,340,7.0,45.0,15.0,3.0,piece,25,,seed-approx
+IN007,Dal tadka,dal|toor dal|arhar dal|yellow dal|dal fry|lentil curry,legume_gravy,125,6.5,16.0,4.0,3.5,,,1.05,seed-approx
+IN008,Rajma curry,rajma|kidney bean curry|rajma masala,legume_gravy,140,6.5,18.0,5.0,5.0,,,1.05,seed-approx
+IN009,Chole,chana masala|chickpea curry|chole masala|channa,legume_gravy,165,7.0,20.0,6.5,6.0,,,1.05,seed-approx
+IN010,Sambar,sambhar|lentil vegetable stew,legume_gravy,65,3.0,9.0,2.0,2.5,,,1.02,seed-approx
+IN011,Paneer butter masala,paneer makhani|paneer makhanwala|butter paneer,gravy,230,8.0,8.0,19.0,1.5,,,1.05,seed-approx
+IN012,Palak paneer,saag paneer|spinach paneer,gravy,160,7.5,6.0,12.0,2.5,,,1.05,seed-approx
+IN013,Chicken curry,chicken masala|murgh curry|chicken gravy,gravy,170,15.0,4.0,10.5,1.0,,,1.05,seed-approx
+IN014,Butter chicken,murgh makhani|chicken makhani,gravy,210,14.0,6.0,14.5,1.0,,,1.05,seed-approx
+IN015,Egg curry,anda curry|egg masala,gravy,155,8.5,5.0,11.0,1.0,,,1.05,seed-approx
+IN016,Fish curry,machli curry|meen curry|fish gravy,gravy,140,14.0,4.0,7.5,0.8,,,1.05,seed-approx
+IN017,Aloo gobi,potato cauliflower|aloo gobhi,dry_curry,110,2.5,11.0,6.5,3.0,,,0.65,seed-approx
+IN018,Mixed vegetable curry,mix veg|sabzi|subzi|vegetable sabji,dry_curry,100,2.5,9.0,6.0,3.0,,,0.70,seed-approx
+IN019,Bhindi fry,okra fry|bhindi masala|lady finger fry,dry_curry,130,2.5,9.0,9.5,3.5,,,0.55,seed-approx
+IN020,Baingan bharta,brinjal bharta|eggplant mash|vangi,dry_curry,100,2.0,9.0,6.5,3.5,,,0.90,seed-approx
+IN021,Chicken biryani,biryani|biriyani|dum biryani,rice,180,8.0,22.0,6.5,1.0,,,0.75,seed-approx
+IN022,Veg pulao,pulao|pilaf|vegetable rice|pulav,rice,150,3.0,25.0,4.5,1.5,,,0.75,seed-approx
+IN023,Khichdi,khichri|kitchari|dal rice,rice,120,4.5,19.0,3.0,2.0,,,0.95,seed-approx
+IN024,Curd,dahi|plain yogurt|yoghurt|thayir,dairy,61,3.5,4.7,3.3,0.0,,,1.03,seed-approx
+IN025,Raita,boondi raita|cucumber raita,dairy,70,3.0,5.5,3.5,0.4,,,1.03,seed-approx
+IN026,Idli,idly|steamed rice cake,breakfast,135,4.5,27.0,0.6,1.0,piece,40,,seed-approx
+IN027,Plain dosa,dosa|dosai|sada dosa,breakfast,170,4.0,28.0,4.5,1.2,piece,90,,seed-approx
+IN028,Masala dosa,masala dosai|potato dosa,breakfast,190,4.0,28.0,7.0,2.0,piece,160,,seed-approx
+IN029,Coconut chutney,chutney|thengai chutney,condiment,200,2.5,8.0,18.0,4.0,,,1.00,seed-approx
+IN030,Upma,uppittu|rava upma|sooji upma,breakfast,150,3.5,22.0,5.5,1.5,,,0.85,seed-approx
+IN031,Poha,pohe|flattened rice|aval,breakfast,160,3.0,27.0,4.5,1.5,,,0.55,seed-approx
+IN032,Medu vada,vada|vadai|urad vada,fried,280,9.0,30.0,14.0,4.0,piece,50,,seed-approx
+IN033,Samosa,aloo samosa|singara,fried,308,5.0,32.0,18.0,3.0,piece,60,,seed-approx
+IN034,Pakora,pakoda|bhajji|bhaji|fritter,fried,300,7.0,30.0,17.0,3.5,piece,20,,seed-approx
+IN035,Dhokla,khaman|khaman dhokla,breakfast,160,6.0,25.0,4.0,2.0,piece,30,,seed-approx
+IN036,Gulab jamun,gulabjamun|jamun sweet,sweet,325,5.0,50.0,12.0,0.5,piece,40,,seed-approx
+IN037,Jalebi,jilebi|imarti,sweet,380,2.0,60.0,15.0,0.5,piece,30,,seed-approx
+IN038,Kheer,payasam|rice pudding|payesh,sweet,140,4.0,20.0,5.0,0.3,,,1.05,seed-approx
+IN039,Pav bhaji bhaji,pav bhaji|bhaji curry,dry_curry,130,3.0,14.0,7.0,3.5,,,0.95,seed-approx
+IN040,Pav,bread roll|ladi pav|bun,flatbread,280,9.0,50.0,4.5,2.5,piece,40,,seed-approx
+IN041,Tandoori chicken,chicken tikka|tandoori murgh,protein,165,25.0,3.0,6.0,0.5,piece,90,,seed-approx
+IN042,Boiled egg,egg|anda|hard boiled egg,protein,155,12.6,1.1,10.6,0.0,piece,50,,seed-approx
+IN043,Paneer,cottage cheese|raw paneer|paneer cubes,protein,265,18.3,1.2,20.8,0.0,,,0.95,seed-approx
+IN044,Green salad,salad|kachumber|cucumber onion tomato,raw,20,0.9,4.0,0.2,1.2,,,0.55,seed-approx
+IN045,Banana,kela|plantain ripe,raw,89,1.1,22.8,0.3,2.6,piece,120,,seed-approx
+IN046,Apple,seb,raw,52,0.3,13.8,0.2,2.4,piece,180,,seed-approx
+IN047,Milk,whole milk|doodh|cow milk,beverage,61,3.2,4.8,3.3,0.0,,,1.03,seed-approx
+IN048,Masala chai,chai|tea with milk|cutting chai,beverage,45,1.5,6.5,1.5,0.0,,,1.02,seed-approx
+IN049,Ghee,clarified butter|desi ghee,fat,876,0.3,0.0,99.5,0.0,,,0.91,seed-approx
+IN050,Vegetable oil,oil|cooking oil|refined oil,fat,884,0.0,0.0,100.0,0.0,,,0.92,seed-approx
