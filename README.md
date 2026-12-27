@@ -84,3 +84,9 @@ cd research/eval && python evaluate_matching.py --names matching/test.csv --deta
 - The numbers in `research/eval/demo_data/` are **synthetic**. They exist only to show the evaluation script working. Never report them.
 - Default model names (`gemini-3.5-flash-lite`, `gpt-4.1-mini`, `google/gemini-3.8-flash` on OpenRouter) are set by environment variables. Check each provider's current model list.
 - This is not medical advice.
+
+## Roadmap
+1. Collect the weighed dataset and ingest IFCT.
+2. Run the benchmark across 2–3 models, then calibrate the portion priors and uncertainty on a training split.
+3. Optional: fine-tune a segmentation model (SAM-style masks) on the IIIT thali data or your own masks to replace LLM area estimates, and compare.
+4. Deploy (Render or Fly for the API, Vercel for the frontend), add auth, and put the live link on your resume.
