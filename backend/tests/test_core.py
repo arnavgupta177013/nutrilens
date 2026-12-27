@@ -24,12 +24,12 @@ BY_ID = {f.food_id: f for f in FOODS}
     ("chana masala", "IN009"), ("biriyani", "IN021"),
 ])
 def test_retrieval_handles_names_and_spellings(query, expected):
-    best, _ = resolve(RET, query, 0.35)
+    best, _ = resolve(RET, query, 0.60)
     assert best is not None and best.record.food_id == expected
 
 
 def test_unknown_food_is_not_guessed():
-    best, cands = resolve(RET, "dragonfruit smoothie bowl", 0.35)
+    best, cands = resolve(RET, "dragonfruit smoothie bowl", 0.60)
     assert best is None and cands
 
 
@@ -67,7 +67,7 @@ def test_oil_adjustment_changes_fat_and_energy():
 
 def test_pipeline_end_to_end_mock():
     mock = MockProvider()
-    an = Analyzer(RET, mock, mock, 0.35)
+    an = Analyzer(RET, mock, mock, 0.60)
     res = an.analyze_image(b"fake-bytes")
     assert res["unmatched"] == ["dragonfruit smoothie bowl"]
     names = {i["food_id"] for i in res["items"] if i["matched"]}
@@ -83,7 +83,7 @@ def test_pipeline_end_to_end_mock():
 def test_storage_dashboard(tmp_path):
     store = Store(str(tmp_path / "t.db"))
     mock = MockProvider()
-    res = Analyzer(RET, mock, mock, 0.35).analyze_image(b"x")
+    res = Analyzer(RET, mock, mock, 0.60).analyze_image(b"x")
     store.save_meal(res, eaten_at="2026-12-24T13:00:00")
     store.save_meal(res, eaten_at="2026-12-25T20:00:00")
     day = store.daily("2026-12-25")

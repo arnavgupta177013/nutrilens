@@ -2,8 +2,9 @@
 food-composition record, and build grounding context for the LLM.
 
 Two interchangeable backends:
-  * TfidfRetriever  - default, no external service; character n-grams make it
-                      robust to spelling variants ("chapathi", "sambhar").
+  * TfidfRetriever  - default, no external service. Character n-grams shortlist
+                      rows, then whole words are compared (allowing spelling
+                      variants), so "ice cream" does not match "rice".
   * ChromaRetriever - ChromaDB vector store (pip install chromadb). Use when
                       the knowledge base grows to thousands of IFCT/USDA rows.
 
@@ -12,9 +13,41 @@ as UNMATCHED instead of guessing. The LLM never invents nutrient values.
 """
 from __future__ import annotations
 
+import math
+import re
+from collections import Counter
 from dataclasses import dataclass
+from difflib import SequenceMatcher
 
 from .knowledge import FoodRecord
+
+SHORTLIST = 20            # rows kept by TF-IDF before whole-word scoring
+MIN_WORD_SIMILARITY = 0.75
+FILLER_WORDS = {"a", "and", "bowl", "ka", "ke", "ki", "of", "plate", "the", "with"}
+
+
+def _words(text: str) -> list[str]:
+    """Words reduced to a rough phonetic form, so common Hindi-English spellings agree
+    (daal/dal, poori/puri, chhole/chole, idlis/idli)."""
+    out = []
+    for w in re.findall(r"[a-z]+", text.lower()):
+        if w in FILLER_WORDS:
+            continue
+        if len(w) > 3 and w.endswith("s") and not w.endswith("ss"):
+            w = w[:-1]
+        for a, b in (("aa", "a"), ("ee", "i"), ("oo", "u"), ("w", "v")):
+            w = w.replace(a, b)
+        w = re.sub(r"(?<=[b-df-hj-np-tv-z])h", "", w)   # aspirated: gobhi -> gobi
+        w = re.sub(r"(.)\1", r"\1", w)                   # doubled: chappati -> chapati
+        out.append(re.sub(r"e?y$", "i", w))
+    return out
+
+
+def _similarity(a: str, b: str) -> float:
+    if a[0] != b[0]:                                     # "ice" is not "rice"
+        return 0.0
+    ratio = SequenceMatcher(None, a, b).ratio()
+    return ratio if ratio >= MIN_WORD_SIMILARITY else 0.0
 
 
 @dataclass
@@ -35,21 +68,44 @@ class TfidfRetriever:
         for f in foods:
             for n in [f.name, *f.aliases]:
                 self.exact.setdefault(n.lower().strip(), f)
+        self.names = [[_words(n) for n in [f.name, *f.aliases]] for f in foods]
+        # Words used by many foods ("curry", "masala") say little about which food it is.
+        self.word_foods = Counter(w for names in self.names for w in {w for n in names for w in n})
 
     def search(self, query: str, k: int = 3) -> list[Match]:
         q = query.lower().strip()
         if q in self.exact:
             rec = self.exact[q]
-            rest = [m for m in self._tfidf(q, k + 1) if m.record.food_id != rec.food_id]
+            rest = [m for m in self._ranked(q, k + 1) if m.record.food_id != rec.food_id]
             return [Match(rec, 1.0), *rest][:k]
-        return self._tfidf(q, k)
+        return self._ranked(q, k)
 
-    def _tfidf(self, q: str, k: int) -> list[Match]:
+    def _weight(self, word: str) -> float:
+        return math.log((1 + len(self.foods)) / (1 + self.word_foods[word])) + 0.1
+
+    def _name_score(self, query: list[str], name: list[str]) -> float:
+        """How well two names agree, 0-1: words left unexplained on either side lower it."""
+        if not query or not name:
+            return 0.0
+
+        def explained(words, others):
+            total = sum(self._weight(w) for w in words)
+            return sum(self._weight(w) * max(_similarity(w, o) for o in others) for w in words) / total
+
+        a, b = explained(query, name), explained(name, query)
+        return 2 * a * b / (a + b) if a + b else 0.0
+
+    def _ranked(self, q: str, k: int) -> list[Match]:
+        words = _words(q)
+        scored = [Match(self.foods[i], max(self._name_score(words, n) for n in self.names[i]))
+                  for i in self._shortlist(q, max(k, SHORTLIST))]
+        return sorted(scored, key=lambda m: m.score, reverse=True)[:k]
+
+    def _shortlist(self, q: str, k: int) -> list[int]:
         from sklearn.metrics.pairwise import linear_kernel
 
         sims = linear_kernel(self.vectorizer.transform([q]), self.matrix).ravel()
-        order = sims.argsort()[::-1][:k]
-        return [Match(self.foods[i], float(sims[i])) for i in order]
+        return [int(i) for i in sims.argsort()[::-1][:k]]
 
 
 class ChromaRetriever:  # pragma: no cover - requires chromadb

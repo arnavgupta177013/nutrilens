@@ -42,7 +42,7 @@ def _sum(dicts: list[dict]) -> dict:
 
 
 class Analyzer:
-    def __init__(self, retriever, vision, llm, min_score: float = 0.35):
+    def __init__(self, retriever, vision, llm, min_score: float = 0.60):
         self.retriever = retriever
         self.vision = vision
         self.llm = llm

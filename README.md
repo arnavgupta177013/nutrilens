@@ -27,7 +27,7 @@ photo ──► Vision LLM (Gemini / OpenAI / OpenRouter) ──► items + visu
 | Path | What it does |
 |---|---|
 | `backend/app/knowledge.py` | Loads food tables (per 100 g) and merges seed, IFCT, USDA and custom dishes |
-| `backend/app/rag.py` | Retrieval with a match threshold. Default TF-IDF handles spellings like "chapathi" and "sambhar"; ChromaDB is optional |
+| `backend/app/rag.py` | Retrieval with a match threshold. TF-IDF shortlists rows, then whole-word comparison handles spellings like "chapathi" and "sambhar"; ChromaDB is optional |
 | `backend/app/portion.py` | Three-path portion estimator, reference-object scaling, oil-level fat adjustment, uncertainty ranges |
 | `backend/app/providers/` | Gemini, OpenAI, OpenRouter and Mock providers (stdlib HTTP, no SDK lock-in) |
 | `backend/app/pipeline.py` | End-to-end analysis, user-correction recompute, grounded explanation and Q&A |
@@ -44,7 +44,7 @@ cd backend
 python -m venv venv && source venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env    # add GEMINI_API_KEY, OPENAI_API_KEY or OPENROUTER_API_KEY; mock mode works without keys
-pytest -q               # 25 tests (the app reads backend/.env automatically)
+pytest -q               # 33 tests (the app reads backend/.env automatically)
 uvicorn app.main:app --reload       # http://localhost:8000/docs
 
 # frontend (second terminal)
@@ -56,6 +56,21 @@ With `VISION_PROVIDER=mock`, every photo returns the same demo thali, so you can
 
 ### API
 `POST /api/analyze` (multipart `image`) · `POST /api/recompute` · `POST /api/ask` · `GET /api/foods/search?q=` · `POST/GET /api/meals` · `DELETE /api/meals/{id}` · `GET /api/dashboard/daily` · `GET /api/dashboard/trends?days=7` · `PUT /api/goals`
+
+## Food matching score
+Measured on 40 hand-written food names that were not used for tuning (`research/eval/matching/test.csv`):
+
+| | Before | After |
+|---|---|---|
+| In the table, matched to the right row | 24/25 | 23/25 |
+| Not in the table, correctly rejected | 12/15 | 15/15 |
+| **Overall** | **36/40** | **38/40** |
+
+"Before" scored shared letter fragments, so "ice cream" matched "steamed rice". "After" compares whole words. The method and the cutoff (0.60) were chosen on a separate list of 40 names (`tune.csv`). This is a small test of name matching only; it does not measure photo recognition, portions or nutrition accuracy.
+
+```bash
+cd research/eval && python evaluate_matching.py --names matching/test.csv --details
+```
 
 ## Design decisions worth talking about in interviews
 - **The LLM never produces nutrient numbers.** It only detects items and visual cues. Numbers come from retrieved table rows, so they can be audited and cited.
@@ -69,9 +84,3 @@ With `VISION_PROVIDER=mock`, every photo returns the same demo thali, so you can
 - The numbers in `research/eval/demo_data/` are **synthetic**. They exist only to show the evaluation script working. Never report them.
 - Default model names (`gemini-3.5-flash-lite`, `gpt-4.1-mini`, `google/gemini-3.8-flash` on OpenRouter) are set by environment variables. Check each provider's current model list.
 - This is not medical advice.
-
-## Roadmap
-1. Collect the weighed dataset and ingest IFCT.
-2. Run the benchmark across 2–3 models, then calibrate the portion priors and uncertainty on a training split.
-3. Optional: fine-tune a segmentation model (SAM-style masks) on the IIIT thali data or your own masks to replace LLM area estimates, and compare.
-4. Deploy (Render or Fly for the API, Vercel for the frontend), add auth, and put the live link on your resume.

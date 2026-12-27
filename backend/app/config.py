@@ -30,7 +30,7 @@ class Settings:
     vision_provider = os.getenv("VISION_PROVIDER", "mock")   # mock | gemini | openai | openrouter
     llm_provider = os.getenv("LLM_PROVIDER", "mock")         # mock | gemini | openai | openrouter
     retriever_backend = os.getenv("RETRIEVER", "tfidf")      # tfidf | chroma
-    min_match_score = float(os.getenv("MIN_MATCH_SCORE", "0.35"))
+    min_match_score = float(os.getenv("MIN_MATCH_SCORE", "0.60"))  # tuned on research/eval/matching/tune.csv
     db_path = os.getenv("DB_PATH", "nutrilens.db")
     # Seed first; official exports (written by scripts/ingest_*.py) override by food_id.
     food_files = [p for p in [DATA_DIR / "foods_seed.csv", DATA_DIR / "ifct.csv", DATA_DIR / "usda.csv",

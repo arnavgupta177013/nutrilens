@@ -1,5 +1,5 @@
 food_id,name,aliases,category,kcal,protein_g,carbs_g,fat_g,fiber_g,unit_name,unit_grams,density_g_per_ml,source
-IN001,Steamed rice,white rice|chawal|plain rice|boiled rice|sadam,rice,130,2.7,28.2,0.3,0.4,,,0.80,seed-approx
+IN001,Steamed rice,white rice|chawal|plain rice|boiled rice|sadam|jeera rice,rice,130,2.7,28.2,0.3,0.4,,,0.80,seed-approx
 IN002,Roti,chapati|chapathi|phulka|fulka|wheat roti,flatbread,297,9.8,50.0,7.5,4.9,piece,40,,seed-approx
 IN003,Plain paratha,paratha|parantha|lachha paratha,flatbread,326,6.4,45.0,13.0,4.0,piece,80,,seed-approx
 IN004,Aloo paratha,potato paratha|stuffed paratha,flatbread,280,6.0,38.0,11.0,3.5,piece,120,,seed-approx
